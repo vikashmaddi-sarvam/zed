@@ -26,6 +26,7 @@ use crate::provider::open_ai_compatible::OpenAiCompatibleLanguageModelProvider;
 use crate::provider::open_router::OpenRouterLanguageModelProvider;
 use crate::provider::openai_subscribed::OpenAiSubscribedProvider;
 use crate::provider::opencode::OpenCodeLanguageModelProvider;
+use crate::provider::sarvam::SarvamLanguageModelProvider;
 use crate::provider::vercel_ai_gateway::VercelAiGatewayLanguageModelProvider;
 use crate::provider::x_ai::XAiLanguageModelProvider;
 use crate::provider::x_ai_subscribed::XAiSubscribedProvider;
@@ -230,6 +231,14 @@ fn register_language_model_providers(
         cx,
     );
     registry.register_provider(
+        Arc::new(SarvamLanguageModelProvider::new(
+            client.http_client(),
+            credentials_provider.clone(),
+            cx,
+        )),
+        cx,
+    );
+    registry.register_provider(
         Arc::new(GoogleLanguageModelProvider::new(
             client.http_client(),
             credentials_provider.clone(),
@@ -313,6 +322,7 @@ mod tests {
     use gpui::{AppContext as _, AsyncApp, BorrowAppContext as _};
     use http_client::FakeHttpClient;
     use language_model::IconOrSvg;
+    use language_model::LanguageModelProvider as _;
     use release_channel::AppVersion;
     use std::future::Future;
     use std::pin::Pin;
@@ -507,5 +517,38 @@ mod tests {
             Vec::new(),
             "removing all entries should unregister the provider"
         );
+    }
+
+    #[gpui::test]
+    fn test_sarvam_provider_lists_serverless_models(cx: &mut App) {
+        let (client, credentials_provider) = init_test(cx);
+        let provider =
+            SarvamLanguageModelProvider::new(client.http_client(), credentials_provider, cx);
+
+        let models = provider.provided_models(cx);
+        let ids: Vec<&str> = models.iter().map(|model| model.id.0.as_ref()).collect();
+        assert_eq!(
+            ids,
+            vec![
+                "sarvam-105b",
+                "sarvam-105b-conversations",
+                "glm5.3",
+                "glm5.3-flash",
+                "gemma4",
+                "deepseekv4.1-flash-1017",
+                "deepseekv4.1-flash-1017-interactive",
+                "qwen38-27b",
+            ]
+        );
+        assert_eq!(
+            provider.default_model(cx).unwrap().id.0.as_ref(),
+            "sarvam-105b"
+        );
+        assert_eq!(
+            provider.default_fast_model(cx).unwrap().id.0.as_ref(),
+            "glm5.3-flash"
+        );
+        assert!(models.iter().all(|model| model.supports_tools));
+        assert!(models.iter().all(|model| model.max_output_tokens.is_some()));
     }
 }

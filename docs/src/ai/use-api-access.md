@@ -23,6 +23,8 @@ Zed supports these first-class API providers for model-backed Zed AI features:
   - [Custom Mistral Models](#mistral-custom-models)
 - [DeepSeek](#deepseek)
   - [Custom DeepSeek Models](#deepseek-custom-models)
+- [Sarvam](#sarvam)
+  - [Custom Sarvam Models](#sarvam-custom-models)
 - [xAI](#xai)
   - [Custom xAI Models](#xai-custom-models)
 - [OpenCode API](#opencode)
@@ -52,6 +54,7 @@ Zed also reads provider-specific environment variables. Non-empty [environment v
 | Google AI         | `GEMINI_API_KEY`, falling back to `GOOGLE_AI_API_KEY` |
 | Mistral           | `MISTRAL_API_KEY`                                     |
 | DeepSeek          | `DEEPSEEK_API_KEY`                                    |
+| Sarvam            | `SARVAM_API_KEY`                                      |
 | xAI               | `XAI_API_KEY`                                         |
 | OpenCode          | `OPENCODE_API_KEY`                                    |
 | OpenRouter        | `OPENROUTER_API_KEY`                                  |
@@ -295,6 +298,41 @@ limits, or a custom endpoint.
           "display_name": "DeepSeek V4 Pro",
           "max_tokens": 1000000,
           "max_output_tokens": 384000
+        }
+      ]
+    }
+  }
+}
+```
+
+### Sarvam {#sarvam}
+
+Use Sarvam API access when you have a Sarvam API key and want to use Sarvam's serverless chat models, including Sarvam 105B and open-weight models such as GLM-5.3, Gemma 4, DeepSeek V4.1 Flash, and Qwen 3.8.
+
+1. Visit [Sarvam AI Key Management](https://dashboard.sarvam.ai/key-management) and create an API key.
+2. Open Agent Settings with {#action agent::OpenSettings} and go to the Sarvam section.
+3. Enter your Sarvam API key.
+
+Zed also reads `SARVAM_API_KEY` from the local Zed process environment.
+
+Sarvam requests use the `/v2` chat completions API. Only serverless models are listed; Provisioned Throughput models require access enabled for your organisation.
+
+#### Custom Sarvam Models {#sarvam-custom-models}
+
+Add custom Sarvam models when you need alternate model IDs, custom token
+limits, or a custom endpoint.
+
+```json [settings]
+{
+  "language_models": {
+    "sarvam": {
+      "api_url": "https://api.sarvam.ai/v2",
+      "available_models": [
+        {
+          "name": "sarvam-105b",
+          "display_name": "Sarvam 105B",
+          "max_tokens": 128000,
+          "max_output_tokens": 16384
         }
       ]
     }

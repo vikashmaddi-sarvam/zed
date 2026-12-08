@@ -4122,6 +4122,9 @@ See [Choosing Language Servers](../configuring-languages.md#choosing-language-se
     "mistral": {
       "api_url": "https://api.mistral.ai/v1"
     },
+    "sarvam": {
+      "api_url": "https://api.sarvam.ai/v2"
+    },
     "vercel_ai_gateway": {
       "api_url": "https://ai-gateway.vercel.sh/v1"
     },

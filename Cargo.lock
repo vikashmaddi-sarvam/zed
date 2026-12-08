@@ -9792,6 +9792,7 @@ dependencies = [
  "paths",
  "rand 0.9.4",
  "release_channel",
+ "sarvam",
  "schemars 1.0.4",
  "serde",
  "serde_json",
@@ -16336,6 +16337,18 @@ dependencies = [
  "serde",
  "serde_json",
  "tempfile",
+]
+
+[[package]]
+name = "sarvam"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "futures 0.3.34",
+ "http_client",
+ "schemars 1.0.4",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

@@ -26,6 +26,7 @@ pub enum IconName {
     AiOpenAiGptSub,
     AiOpenCode,
     AiOpenRouter,
+    AiSarvam,
     AiVercel,
     AiXAi,
     AiZed,
